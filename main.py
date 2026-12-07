@@ -15,11 +15,21 @@ ROAST = (
 )
 
 
+def _validate(text: str) -> None:
+    """Gate guards: 1-180 chars, exactly one line, exactly one sentence."""
+    assert 1 <= len(text) <= 180, len(text)
+    assert "\n" not in text and "\r" not in text
+    assert text == text.strip(), "no leading/trailing whitespace"
+    assert text.endswith("."), "one sentence, closed with a full stop"
+    assert text.count(". ") == 0, "no second sentence"
+
+
 def main() -> None:
-    assert 1 <= len(ROAST) <= 180, len(ROAST)
-    assert "\n" not in ROAST
+    _validate(ROAST)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    # Write the bare line: no trailing newline, so the file holds
+    # exactly the 154 judged characters and nothing else.
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as fh:
         fh.write(ROAST)
 
 
